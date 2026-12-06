@@ -1,0 +1,49 @@
+PASS: Simulator connection
+
+--- Straight ---
+Command duration: 5.040 s
+Odom active estimate: 5.053 s
+Expected: 0.955302, 1.806390, 114.780 deg
+Actual:   0.954293, 1.808576, 114.780 deg
+Position error: 0.002409 m
+Yaw error: 0.000 deg
+PASS: Straight
+
+--- Left turn ---
+Command duration: 5.035 s
+Odom active estimate: 5.050 s
+Expected: 0.954293, 1.808576, -154.582 deg
+Actual:   0.954293, 1.808576, -154.360 deg
+Position error: 0.000000 m
+Yaw error: 0.221 deg
+PASS: Left turn
+
+--- Right turn ---
+Command duration: 5.023 s
+Odom active estimate: 5.048 s
+Expected: 0.954293, 1.808576, 115.229 deg
+Actual:   0.954293, 1.808576, 114.754 deg
+Position error: 0.000000 m
+Yaw error: 0.475 deg
+PASS: Right turn
+
+--- Arc ---
+Command duration: 5.014 s
+Odom active estimate: 5.000 s
+Expected: 0.119055, 1.922796, -130.327 deg
+Actual:   0.120756, 1.924808, -130.630 deg
+Position error: 0.002634 m
+Yaw error: 0.303 deg
+PASS: Arc
+
+--- Watchdog ---
+Auto-stop: 1.050 s
+PASS: Watchdog
+
+--- Dynamic TF ---
+Matched moving samples: 423
+Max position error: 0.000000000 m
+Max quaternion error: 0.000000000
+PASS: Dynamic TF
+
+RESULT: 6/6 PASS
