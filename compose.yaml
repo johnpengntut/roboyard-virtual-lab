@@ -1,0 +1,18 @@
+services:
+  ros:
+    build: .
+    image: roboyard-ros:0.1
+    init: true
+    environment:
+      ROS_DOMAIN_ID: "42"
+      RMW_IMPLEMENTATION: "${RMW_IMPLEMENTATION:-rmw_fastrtps_cpp}"
+      ROS_AUTOMATIC_DISCOVERY_RANGE: SUBNET
+    volumes:
+      - ./workspace:/workspace
+    networks:
+      - robotnet
+    command: sleep infinity
+
+networks:
+  robotnet:
+    driver: bridge
