@@ -1,0 +1,449 @@
+[
+  {
+    "id": "N01",
+    "goal": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "start": {
+      "stamp_ns": 1796743397149955379,
+      "rx_mono": 123736.680456293,
+      "x": 0.0,
+      "y": 0.0,
+      "yaw": 0.0,
+      "v": 0.0,
+      "w": 0.0
+    },
+    "final": {
+      "stamp_ns": 1796743404345475282,
+      "rx_mono": 123743.875497027,
+      "x": 0.9058206160828883,
+      "y": 6.1070870845510845e-09,
+      "yaw": -5.4135537653134245e-08,
+      "v": 0.0,
+      "w": 0.0
+    },
+    "status": 4,
+    "error_code": 0,
+    "position_error_m": 0.09417938391711186,
+    "yaw_error_deg": 3.101737829196146e-06,
+    "duration_s": 4.65517223799543,
+    "distance_m": 0.9058206160828886,
+    "edge_clearance_m": 0.75,
+    "max_odom_gap_s": 0.054994809,
+    "recoveries": 0,
+    "odom_samples": 145,
+    "command_samples": 102,
+    "checks": {
+      "action": true,
+      "position": true,
+      "yaw": true,
+      "stopped": true,
+      "clearance": true,
+      "odom_continuity": true,
+      "commands_recorded": true,
+      "feedback_recorded": true
+    },
+    "passed": true
+  },
+  {
+    "id": "N01R",
+    "goal": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "start": {
+      "stamp_ns": 1796743404395373782,
+      "rx_mono": 123743.925787403,
+      "x": 0.9058206160828883,
+      "y": 6.1070870845510845e-09,
+      "yaw": -5.4135537653134245e-08,
+      "v": 0.0,
+      "w": 0.0
+    },
+    "final": {
+      "stamp_ns": 1796743420395259052,
+      "rx_mono": 123759.925273088,
+      "x": 0.09146002898219363,
+      "y": -0.02933252624801244,
+      "yaw": -0.027109226787253672,
+      "v": 0.0,
+      "w": 0.0
+    },
+    "status": 4,
+    "error_code": 0,
+    "position_error_m": 0.09604860226736274,
+    "yaw_error_deg": 1.5532442807726314,
+    "duration_s": 13.464073080001981,
+    "distance_m": 0.8323503573603703,
+    "edge_clearance_m": 0.6710926411296793,
+    "max_odom_gap_s": 0.054112348,
+    "recoveries": 0,
+    "odom_samples": 321,
+    "command_samples": 278,
+    "checks": {
+      "action": true,
+      "position": true,
+      "yaw": true,
+      "stopped": true,
+      "clearance": true,
+      "odom_continuity": true,
+      "commands_recorded": true,
+      "feedback_recorded": true
+    },
+    "passed": true
+  },
+  {
+    "id": "N02-1",
+    "goal": [
+      5.0,
+      3.0,
+      0.0
+    ],
+    "start": {
+      "stamp_ns": 1796743420447768602,
+      "rx_mono": 123759.97777093,
+      "x": 0.09146002898219363,
+      "y": -0.02933252624801244,
+      "yaw": -0.027109226787253672,
+      "v": 0.0,
+      "w": 0.0
+    },
+    "final": {
+      "stamp_ns": 1796743446200139161,
+      "rx_mono": 123785.730604865,
+      "x": 4.937629274466399,
+      "y": 2.9266198461900905,
+      "yaw": -0.03009513276929584,
+      "v": 0.0,
+      "w": 0.0
+    },
+    "status": 4,
+    "error_code": 0,
+    "position_error_m": 0.09630552620049243,
+    "yaw_error_deg": 1.724324091566513,
+    "duration_s": 23.252914905999205,
+    "distance_m": 6.042424389981858,
+    "edge_clearance_m": 0.20464164999084902,
+    "max_odom_gap_s": 0.054974809,
+    "recoveries": 0,
+    "odom_samples": 516,
+    "command_samples": 474,
+    "checks": {
+      "action": true,
+      "position": true,
+      "yaw": true,
+      "stopped": true,
+      "clearance": true,
+      "odom_continuity": true,
+      "commands_recorded": true,
+      "feedback_recorded": true
+    },
+    "passed": true
+  },
+  {
+    "id": "N03-1",
+    "goal": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "start": {
+      "stamp_ns": 1796743446245010602,
+      "rx_mono": 123785.774820805,
+      "x": 4.937629274466399,
+      "y": 2.9266198461900905,
+      "yaw": -0.03009513276929584,
+      "v": 0.0,
+      "w": 0.0
+    },
+    "final": {
+      "stamp_ns": 1796743477947945618,
+      "rx_mono": 123817.477935863,
+      "x": 0.08380486749526866,
+      "y": 0.04767967011278965,
+      "yaw": 0.04302586097885878,
+      "v": 0.0,
+      "w": 0.0
+    },
+    "status": 4,
+    "error_code": 0,
+    "position_error_m": 0.09641891286445821,
+    "yaw_error_deg": 2.4652002440052243,
+    "duration_s": 29.153185447998112,
+    "distance_m": 6.044836350437619,
+    "edge_clearance_m": 0.1949925016898039,
+    "max_odom_gap_s": 0.061094412,
+    "recoveries": 0,
+    "odom_samples": 635,
+    "command_samples": 592,
+    "checks": {
+      "action": true,
+      "position": true,
+      "yaw": true,
+      "stopped": true,
+      "clearance": true,
+      "odom_continuity": true,
+      "commands_recorded": true,
+      "feedback_recorded": true
+    },
+    "passed": true
+  },
+  {
+    "id": "N02-2",
+    "goal": [
+      5.0,
+      3.0,
+      0.0
+    ],
+    "start": {
+      "stamp_ns": 1796743477995503527,
+      "rx_mono": 123817.525348814,
+      "x": 0.08380486749526866,
+      "y": 0.04767967011278965,
+      "yaw": 0.04302586097885877,
+      "v": 0.0,
+      "w": 0.0
+    },
+    "final": {
+      "stamp_ns": 1796743503796221419,
+      "rx_mono": 123843.326760582,
+      "x": 4.936445426167056,
+      "y": 2.9304968009659675,
+      "yaw": -0.04163485423039464,
+      "v": 0.0,
+      "w": 0.0
+    },
+    "status": 4,
+    "error_code": 0,
+    "position_error_m": 0.09418003254964093,
+    "yaw_error_deg": 2.385501428044014,
+    "duration_s": 23.25407679300406,
+    "distance_m": 6.034693932240748,
+    "edge_clearance_m": 0.20435983657828707,
+    "max_odom_gap_s": 0.054885017,
+    "recoveries": 0,
+    "odom_samples": 517,
+    "command_samples": 474,
+    "checks": {
+      "action": true,
+      "position": true,
+      "yaw": true,
+      "stopped": true,
+      "clearance": true,
+      "odom_continuity": true,
+      "commands_recorded": true,
+      "feedback_recorded": true
+    },
+    "passed": true
+  },
+  {
+    "id": "N03-2",
+    "goal": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "start": {
+      "stamp_ns": 1796743503845994960,
+      "rx_mono": 123843.37633829,
+      "x": 4.936445426167056,
+      "y": 2.9304968009659675,
+      "yaw": -0.04163485423039464,
+      "v": 0.0,
+      "w": 0.0
+    },
+    "final": {
+      "stamp_ns": 1796743535546329911,
+      "rx_mono": 123875.077203201,
+      "x": 0.08032972960514809,
+      "y": 0.04597222219045525,
+      "yaw": 0.046665930628806876,
+      "v": 0.0,
+      "w": 0.0
+    },
+    "status": 4,
+    "error_code": 0,
+    "position_error_m": 0.09255436603188848,
+    "yaw_error_deg": 2.673760872080914,
+    "duration_s": 29.156777028998476,
+    "distance_m": 6.053069246979429,
+    "edge_clearance_m": 0.19562993110682866,
+    "max_odom_gap_s": 0.063571588,
+    "recoveries": 0,
+    "odom_samples": 635,
+    "command_samples": 592,
+    "checks": {
+      "action": true,
+      "position": true,
+      "yaw": true,
+      "stopped": true,
+      "clearance": true,
+      "odom_continuity": true,
+      "commands_recorded": true,
+      "feedback_recorded": true
+    },
+    "passed": true
+  },
+  {
+    "id": "N02-3",
+    "goal": [
+      5.0,
+      3.0,
+      0.0
+    ],
+    "start": {
+      "stamp_ns": 1796743535595097366,
+      "rx_mono": 123875.125228444,
+      "x": 0.08032972960514809,
+      "y": 0.04597222219045525,
+      "yaw": 0.046665930628806876,
+      "v": 0.0,
+      "w": 0.0
+    },
+    "final": {
+      "stamp_ns": 1796743561396462551,
+      "rx_mono": 123900.926858047,
+      "x": 4.938966889217705,
+      "y": 2.9280949356328976,
+      "yaw": -0.029574127104725068,
+      "v": 0.0,
+      "w": 0.0
+    },
+    "status": 4,
+    "error_code": 0,
+    "position_error_m": 0.0943153163245556,
+    "yaw_error_deg": 1.694472665884199,
+    "duration_s": 23.254348543996457,
+    "distance_m": 6.035482577844167,
+    "edge_clearance_m": 0.20408542446662878,
+    "max_odom_gap_s": 0.055953604,
+    "recoveries": 0,
+    "odom_samples": 517,
+    "command_samples": 474,
+    "checks": {
+      "action": true,
+      "position": true,
+      "yaw": true,
+      "stopped": true,
+      "clearance": true,
+      "odom_continuity": true,
+      "commands_recorded": true,
+      "feedback_recorded": true
+    },
+    "passed": true
+  },
+  {
+    "id": "N03-3",
+    "goal": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "start": {
+      "stamp_ns": 1796743561445558132,
+      "rx_mono": 123900.975997628,
+      "x": 4.938966889217705,
+      "y": 2.9280949356328976,
+      "yaw": -0.029574127104725068,
+      "v": 0.0,
+      "w": 0.0
+    },
+    "final": {
+      "stamp_ns": 1796743593097991262,
+      "rx_mono": 123932.628437758,
+      "x": 0.0807604646440638,
+      "y": 0.050908399287796155,
+      "yaw": 0.045637544996864336,
+      "v": 0.0,
+      "w": 0.0
+    },
+    "status": 4,
+    "error_code": 0,
+    "position_error_m": 0.0954668411940542,
+    "yaw_error_deg": 2.6148387156587125,
+    "duration_s": 29.149305186001584,
+    "distance_m": 6.059607910757354,
+    "edge_clearance_m": 0.20439177389215205,
+    "max_odom_gap_s": 0.076203588,
+    "recoveries": 0,
+    "odom_samples": 634,
+    "command_samples": 592,
+    "checks": {
+      "action": true,
+      "position": true,
+      "yaw": true,
+      "stopped": true,
+      "clearance": true,
+      "odom_continuity": true,
+      "commands_recorded": true,
+      "feedback_recorded": true
+    },
+    "passed": true
+  },
+  {
+    "id": "N04",
+    "goal": [
+      0.0807604646440638,
+      0.050908399287796155,
+      1.5707963267948966
+    ],
+    "start": {
+      "stamp_ns": 1796743593146124798,
+      "rx_mono": 123932.675996709,
+      "x": 0.0807604646440638,
+      "y": 0.050908399287796155,
+      "yaw": 0.045637544996864336,
+      "v": 0.0,
+      "w": 0.0
+    },
+    "final": {
+      "stamp_ns": 1796743598296775997,
+      "rx_mono": 123937.826855576,
+      "x": 0.0807604646440638,
+      "y": 0.050908399287796155,
+      "yaw": 1.6058822331717264,
+      "v": 0.0,
+      "w": 0.0
+    },
+    "status": 4,
+    "error_code": 0,
+    "position_error_m": 0.0,
+    "yaw_error_deg": 2.010274355783492,
+    "duration_s": 2.6436571609956445,
+    "distance_m": 0.0,
+    "edge_clearance_m": 0.8009083992877961,
+    "max_odom_gap_s": 0.054940475,
+    "recoveries": 0,
+    "odom_samples": 104,
+    "command_samples": 62,
+    "checks": {
+      "action": true,
+      "position": true,
+      "yaw": true,
+      "stopped": true,
+      "clearance": true,
+      "odom_continuity": true,
+      "commands_recorded": true,
+      "feedback_recorded": true
+    },
+    "passed": true
+  },
+  {
+    "id": "N05",
+    "status": 6,
+    "error_code": 206,
+    "error_msg": "",
+    "displacement_m": 0.0,
+    "checks": {
+      "action_aborted": true,
+      "goal_occupied": true,
+      "no_path": true,
+      "no_movement": true,
+      "stopped": true
+    },
+    "passed": true
+  }
+]

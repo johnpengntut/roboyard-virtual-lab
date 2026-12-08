@@ -1,0 +1,14 @@
+map_server: ACTIVE
+planner_server: ACTIVE
+controller_server: ACTIVE
+bt_navigator: ACTIVE
+velocity_smoother: ACTIVE
+
+TEST STOPPED: Robot not at origin
+If goal state is uncertain, stop Terminal 4.
+
+=== REGRESSION SUMMARY ===
+Passed: 0/10
+Executed: 0/10
+Evidence: /workspace/tests/results/navigation_regression/20261208T151705_941601Z
+OVERALL: FAIL

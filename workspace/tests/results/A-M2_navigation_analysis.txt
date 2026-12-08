@@ -1,0 +1,32 @@
+=== RoboYard Navigation Analysis ===
+Action succeeded: True
+Odometry samples: 1174
+Velocity commands: 484
+Planned points: 248
+Planned distance: 6.3317 m
+Actual distance: 6.1372 m
+Motion duration: 24.000 s
+Maximum odom gap: 0.0552 s
+Reference path RMSE: 0.0580 m
+Reference path max error: 0.1291 m
+Minimum center clearance: 0.3608 m
+Minimum robot edge clearance: 0.2108 m
+Final X: 4.941922 m
+Final Y: 2.932418 m
+Final yaw: -4.0997 deg
+Position error: 0.0891 m
+Yaw error: 4.0997 deg
+Final linear velocity: 0.000000 m/s
+Final angular velocity: 0.000000 rad/s
+Max actual |v|: 0.3000 m/s
+Max actual |w|: 0.6000 rad/s
+Max command |v|: 0.3000
+Max command |w|: 0.6000
+Recoveries: 0
+Action: PASS
+Position: PASS
+Yaw: PASS
+Stopped: PASS
+Sampled clearance: PASS
+Odometry continuity: PASS
+OVERALL: PASS

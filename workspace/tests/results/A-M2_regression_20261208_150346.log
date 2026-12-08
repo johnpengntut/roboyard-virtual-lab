@@ -1,0 +1,135 @@
+map_server: ACTIVE
+planner_server: ACTIVE
+controller_server: ACTIVE
+bt_navigator: ACTIVE
+velocity_smoother: ACTIVE
+PREFLIGHT: PASS
+
+=== N01 ===
+Goal: (1.0000, 0.0000, 0.00 deg)
+N01: PASS
+  action: PASS
+  position: PASS
+  yaw: PASS
+  stopped: PASS
+  clearance: PASS
+  odom_continuity: PASS
+  commands_recorded: PASS
+  feedback_recorded: PASS
+  Position error: 0.0891 m
+  Yaw error: 0.0 deg
+  Edge clearance: 0.75 m
+
+=== N01R ===
+Goal: (0.0000, 0.0000, 0.00 deg)
+N01R: PASS
+  action: PASS
+  position: PASS
+  yaw: PASS
+  stopped: PASS
+  clearance: PASS
+  odom_continuity: PASS
+  commands_recorded: PASS
+  feedback_recorded: PASS
+  Position error: 0.0927 m
+  Yaw error: 3.186 deg
+  Edge clearance: 0.6737 m
+
+=== N02-1 ===
+Goal: (5.0000, 3.0000, 0.00 deg)
+N02-1: PASS
+  action: PASS
+  position: PASS
+  yaw: PASS
+  stopped: PASS
+  clearance: PASS
+  odom_continuity: PASS
+  commands_recorded: PASS
+  feedback_recorded: PASS
+  Position error: 0.0938 m
+  Yaw error: 4.165 deg
+  Edge clearance: 0.2068 m
+
+=== N03-1 ===
+Goal: (0.0000, 0.0000, 0.00 deg)
+N03-1: PASS
+  action: PASS
+  position: PASS
+  yaw: PASS
+  stopped: PASS
+  clearance: PASS
+  odom_continuity: PASS
+  commands_recorded: PASS
+  feedback_recorded: PASS
+  Position error: 0.0934 m
+  Yaw error: 4.13 deg
+  Edge clearance: 0.2133 m
+
+=== N02-2 ===
+Goal: (5.0000, 3.0000, 0.00 deg)
+N02-2: PASS
+  action: PASS
+  position: PASS
+  yaw: PASS
+  stopped: PASS
+  clearance: PASS
+  odom_continuity: PASS
+  commands_recorded: PASS
+  feedback_recorded: PASS
+  Position error: 0.0914 m
+  Yaw error: 3.706 deg
+  Edge clearance: 0.2074 m
+
+=== N03-2 ===
+Goal: (0.0000, 0.0000, 0.00 deg)
+N03-2: PASS
+  action: PASS
+  position: PASS
+  yaw: PASS
+  stopped: PASS
+  clearance: PASS
+  odom_continuity: PASS
+  commands_recorded: PASS
+  feedback_recorded: PASS
+  Position error: 0.0931 m
+  Yaw error: 4.176 deg
+  Edge clearance: 0.2135 m
+
+=== N02-3 ===
+Goal: (5.0000, 3.0000, 0.00 deg)
+N02-3: PASS
+  action: PASS
+  position: PASS
+  yaw: PASS
+  stopped: PASS
+  clearance: PASS
+  odom_continuity: PASS
+  commands_recorded: PASS
+  feedback_recorded: PASS
+  Position error: 0.0905 m
+  Yaw error: 4.285 deg
+  Edge clearance: 0.2065 m
+
+=== N03-3 ===
+Goal: (0.0000, 0.0000, 0.00 deg)
+N03-3: FAIL
+  action: PASS
+  position: PASS
+  yaw: PASS
+  stopped: PASS
+  clearance: PASS
+  odom_continuity: FAIL
+  commands_recorded: PASS
+  feedback_recorded: PASS
+  Position error: 0.093 m
+  Yaw error: 3.981 deg
+  Edge clearance: 0.2134 m
+
+TEST STOPPED: Regression failed; stopping sequence
+If goal state is uncertain, stop Terminal 4.
+
+=== REGRESSION SUMMARY ===
+Passed: 7/10
+Executed: 8/10
+Evidence: /workspace/tests/results/navigation_regression/20261208T150346_491550Z
+OVERALL: FAIL
