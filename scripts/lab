@@ -1,0 +1,66 @@
+#!/usr/bin/env bash
+set -euo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$ROOT"
+C=(docker compose -p roboyard-lab -f "$ROOT/compose.lab.yaml")
+
+usage() {
+  echo 'Usage: ./scripts/lab {up|status|shell|test|logs [service]|down|reset}'
+}
+
+# Prevent accidental parallel manual and teaching stacks. Never stop them here.
+manual_guard() {
+  local names
+  names=$(docker ps --format '{{.Names}}')
+  if printf '%s\n' "$names" | grep -Eq '^roboyard-(simulator|map|localization|navigation|nav-monitor)$'; then
+    echo 'Manual T1-T5 containers are running. Stop them first.' >&2
+    return 1
+  fi
+  if [[ -n "$(docker ps -q --filter label=com.docker.compose.project=roboyard-virtual-lab)" ]]; then
+    echo 'Original Compose project is running. Stop its services first.' >&2
+    return 1
+  fi
+}
+
+probe() {
+  "${C[@]}" exec -T monitor /ros_entrypoint.sh python3 /workspace/tools/lab_ready.py --stage "$1" --timeout "$2"
+}
+
+up() {
+  manual_guard
+  docker image inspect roboyard-ros:0.1 roboyard-nav:0.3 >/dev/null
+  "${C[@]}" up -d --no-build simulator map localization monitor
+  if ! probe base 60; then
+    "${C[@]}" stop navigation || true
+    echo 'Base not ready. Inspect ./scripts/lab logs; no navigation allowed.' >&2
+    return 1
+  fi
+  "${C[@]}" up -d --no-build navigation
+  if ! probe full 90; then
+    "${C[@]}" stop navigation || true
+    echo 'Navigation not ready. Inspect ./scripts/lab logs.' >&2
+    return 1
+  fi
+  echo 'LAB READY'
+}
+
+down() {
+  "${C[@]}" stop navigation
+  "${C[@]}" down
+}
+
+case "${1:-}" in
+  up) up ;;
+  status) "${C[@]}" ps -a; probe full 15 ;;
+  shell) "${C[@]}" exec monitor /ros_entrypoint.sh bash ;;
+  test)
+    probe full 15
+    mkdir -p workspace/tests/results
+    log="workspace/tests/results/A-M2_lab_regression_$(date -u +%Y%m%dT%H%M%SZ)_$$.log"
+    "${C[@]}" exec -T monitor /ros_entrypoint.sh python3 -u /workspace/tests/test_navigation.py 2>&1 | tee "$log"
+    ;;
+  logs) shift; "${C[@]}" logs --tail 100 "$@" ;;
+  down) down ;;
+  reset) manual_guard; down; up ;;
+  *) usage; exit 2 ;;
+esac

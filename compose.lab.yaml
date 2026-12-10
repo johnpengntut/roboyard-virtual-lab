@@ -1,0 +1,38 @@
+# Standalone teaching stack; do not merge with compose.yaml.
+x-common: &common
+  init: true
+  pull_policy: never
+  environment:
+    ROS_DOMAIN_ID: "42"
+    RMW_IMPLEMENTATION: rmw_fastrtps_cpp
+    ROS_AUTOMATIC_DISCOVERY_RANGE: SUBNET
+  volumes:
+    - ./workspace:/workspace
+  networks:
+    - robotnet
+  restart: "no"
+  stop_grace_period: 15s
+services:
+  simulator:
+    <<: *common
+    image: roboyard-ros:0.1
+    command: ["python3", "/workspace/src/robot_sim/simulator.py"]
+  map:
+    <<: *common
+    image: roboyard-nav:0.3
+    command: ["ros2", "launch", "/workspace/launch/map_sim.launch.py"]
+  localization:
+    <<: *common
+    image: roboyard-nav:0.3
+    command: ["ros2", "run", "tf2_ros", "static_transform_publisher", "--x", "0", "--y", "0", "--z", "0", "--roll", "0", "--pitch", "0", "--yaw", "0", "--frame-id", "map", "--child-frame-id", "odom"]
+  navigation:
+    <<: *common
+    image: roboyard-nav:0.3
+    command: ["ros2", "launch", "/workspace/launch/navigation_sim.launch.py"]
+  monitor:
+    <<: *common
+    image: roboyard-nav:0.3
+    command: ["sleep", "infinity"]
+networks:
+  robotnet:
+    driver: bridge
