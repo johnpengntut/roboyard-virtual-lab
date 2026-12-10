@@ -1,0 +1,10 @@
+FROM roboyard-dev:0.1
+WORKDIR /opt/roboyard
+COPY workspace/src/roboyard_c_explorer/ src/roboyard_c_explorer/
+COPY workspace/src/roboyard_c_gateway/ src/roboyard_c_gateway/
+RUN /ros_entrypoint.sh colcon build --merge-install --base-paths src \
+    --packages-select roboyard_c_explorer roboyard_c_gateway \
+    --event-handlers console_direct+
+COPY workspace/workshop/release/entrypoint.sh /opt/roboyard/entrypoint.sh
+ENTRYPOINT ["/ros_entrypoint.sh", "bash", "/opt/roboyard/entrypoint.sh"]
+CMD ["/opt/roboyard/install/lib/roboyard_c_gateway/ros_gateway"]

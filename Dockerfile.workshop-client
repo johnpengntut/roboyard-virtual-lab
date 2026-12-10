@@ -1,0 +1,9 @@
+# Independent of ROS2; native compilation on both ARM64 and AMD64.
+FROM ubuntu:24.04 AS build
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends build-essential && rm -rf /var/lib/apt/lists/*
+COPY workspace/src/roboyard_c_gateway/include/net_io.h /src/net_io.h
+COPY workspace/workshop/release/tcp_client.c /src/tcp_client.c
+RUN gcc -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Wpedantic -Werror -O2 /src/tcp_client.c -o /usr/local/bin/tcp_client
+FROM ubuntu:24.04
+COPY --from=build /usr/local/bin/tcp_client /usr/local/bin/tcp_client
+ENTRYPOINT ["/usr/local/bin/tcp_client"]

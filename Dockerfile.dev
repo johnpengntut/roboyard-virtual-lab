@@ -1,0 +1,25 @@
+FROM roboyard-nav:0.3
+
+RUN apt-get update && \
+    DEBIAN_FRONTEND=noninteractive apt-get install -y \
+    build-essential \
+    cmake \
+    pkg-config \
+    python3-colcon-common-extensions \
+    ros-jazzy-ament-cmake \
+    ros-jazzy-rcl \
+    ros-jazzy-rcl-action \
+    ros-jazzy-rmw \
+    ros-jazzy-rcutils \
+    ros-jazzy-rosidl-runtime-c \
+    ros-jazzy-rosidl-typesupport-c \
+    ros-jazzy-nav-msgs \
+    ros-jazzy-lifecycle-msgs \
+    ros-jazzy-std-msgs \
+    gdb \
+    strace \
+    binutils \
+    procps \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /workspace

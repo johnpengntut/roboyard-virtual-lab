@@ -1,0 +1,32 @@
+
+==============================
+TOPIC: /map
+==============================
+
+Publisher count: 1
+
+  Node: /map_server
+  Role: PUB
+  Type: nav_msgs/msg/OccupancyGrid
+  Reliability: RELIABLE
+  Durability: TRANSIENT_LOCAL
+  History: UNKNOWN
+  Depth: 0
+
+Subscriber count: 2
+
+  Node: /local_costmap/local_costmap
+  Role: SUB
+  Type: nav_msgs/msg/OccupancyGrid
+  Reliability: RELIABLE
+  Durability: TRANSIENT_LOCAL
+  History: UNKNOWN
+  Depth: 0
+
+  Node: /global_costmap/global_costmap
+  Role: SUB
+  Type: nav_msgs/msg/OccupancyGrid
+  Reliability: RELIABLE
+  Durability: TRANSIENT_LOCAL
+  History: UNKNOWN
+  Depth: 0

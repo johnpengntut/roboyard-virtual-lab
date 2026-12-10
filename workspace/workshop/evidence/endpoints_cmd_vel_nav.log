@@ -1,0 +1,64 @@
+
+==============================
+TOPIC: /cmd_vel_nav
+==============================
+
+Publisher count: 6
+
+  Node: /controller_server
+  Role: PUB
+  Type: geometry_msgs/msg/Twist
+  Reliability: RELIABLE
+  Durability: VOLATILE
+  History: UNKNOWN
+  Depth: 0
+
+  Node: /behavior_server
+  Role: PUB
+  Type: geometry_msgs/msg/Twist
+  Reliability: RELIABLE
+  Durability: VOLATILE
+  History: UNKNOWN
+  Depth: 0
+
+  Node: /behavior_server
+  Role: PUB
+  Type: geometry_msgs/msg/Twist
+  Reliability: RELIABLE
+  Durability: VOLATILE
+  History: UNKNOWN
+  Depth: 0
+
+  Node: /behavior_server
+  Role: PUB
+  Type: geometry_msgs/msg/Twist
+  Reliability: RELIABLE
+  Durability: VOLATILE
+  History: UNKNOWN
+  Depth: 0
+
+  Node: /behavior_server
+  Role: PUB
+  Type: geometry_msgs/msg/Twist
+  Reliability: RELIABLE
+  Durability: VOLATILE
+  History: UNKNOWN
+  Depth: 0
+
+  Node: /behavior_server
+  Role: PUB
+  Type: geometry_msgs/msg/Twist
+  Reliability: RELIABLE
+  Durability: VOLATILE
+  History: UNKNOWN
+  Depth: 0
+
+Subscriber count: 1
+
+  Node: /velocity_smoother
+  Role: SUB
+  Type: geometry_msgs/msg/Twist
+  Reliability: RELIABLE
+  Durability: VOLATILE
+  History: UNKNOWN
+  Depth: 0

@@ -1,0 +1,24 @@
+
+==============================
+TOPIC: /cmd_vel
+==============================
+
+Publisher count: 1
+
+  Node: /velocity_smoother
+  Role: PUB
+  Type: geometry_msgs/msg/Twist
+  Reliability: RELIABLE
+  Durability: VOLATILE
+  History: UNKNOWN
+  Depth: 0
+
+Subscriber count: 1
+
+  Node: /robot_simulator
+  Role: SUB
+  Type: geometry_msgs/msg/Twist
+  Reliability: RELIABLE
+  Durability: VOLATILE
+  History: UNKNOWN
+  Depth: 0

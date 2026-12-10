@@ -1,0 +1,32 @@
+
+==============================
+TOPIC: /odom
+==============================
+
+Publisher count: 1
+
+  Node: /robot_simulator
+  Role: PUB
+  Type: nav_msgs/msg/Odometry
+  Reliability: RELIABLE
+  Durability: VOLATILE
+  History: UNKNOWN
+  Depth: 0
+
+Subscriber count: 2
+
+  Node: /controller_server
+  Role: SUB
+  Type: nav_msgs/msg/Odometry
+  Reliability: BEST_EFFORT
+  Durability: VOLATILE
+  History: UNKNOWN
+  Depth: 0
+
+  Node: /bt_navigator
+  Role: SUB
+  Type: nav_msgs/msg/Odometry
+  Reliability: BEST_EFFORT
+  Durability: VOLATILE
+  History: UNKNOWN
+  Depth: 0

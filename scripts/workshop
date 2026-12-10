@@ -1,0 +1,111 @@
+#!/usr/bin/env bash
+set -euo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$ROOT"
+W=(docker compose -p roboyard-workshop -f compose.workshop.yaml)
+L=(docker compose -p roboyard-lab -f compose.lab.yaml)
+EX=/opt/roboyard/install/lib/roboyard_c_explorer
+usage() { echo 'Usage: ./scripts/workshop {audit|build|graph [nodes|topics|services|all]|endpoints [/topic|all|graph]|navigate|gateway|client COMMAND|verify|shell|down}'; }
+need() { [[ -f "$1" ]] || { echo "Missing required file: $1" >&2; exit 1; }; }
+preflight() {
+  for f in Dockerfile Dockerfile.nav Dockerfile.dev compose.yaml compose.nav.yaml compose.lab.yaml scripts/lab \
+    workspace/launch/navigation_sim.launch.py workspace/launch/map_sim.launch.py workspace/tools/lab_ready.py \
+    workspace/src/robot_sim/simulator.py workspace/config/nav2/roboyard_nav2.yaml \
+    workspace/maps/lab_map.yaml workspace/maps/lab_map.pgm workspace/tests/test_navigation.py \
+    workspace/src/roboyard_c_explorer/{package.xml,CMakeLists.txt,src/ros_graph.c,src/ros_endpoints.c}; do need "$f"; done
+  # Detect the two known corrections; do not rewrite earlier files.
+  grep -Fq '/ros_entrypoint.sh python3 /workspace/tools/lab_ready.py' scripts/lab || { echo 'Verify prior lab entrypoint fix in scripts/lab' >&2; exit 1; }
+  if grep -Eq 'self\.clients([^[:alnum:]_]|$)' workspace/tools/lab_ready.py; then echo 'Apply prior LabProbe self.lifecycle_clients correction first' >&2; exit 1; fi
+  grep -Fq '/ros_entrypoint.sh python3 -u /workspace/tests/test_navigation.py' scripts/lab || { echo 'Verify prior regression entrypoint fix' >&2; exit 1; }
+}
+audit() {
+  preflight
+  git status --short
+  git log -3 --oneline --decorate
+  git remote
+  printf '\nNative host: '; uname -sm
+  docker context show
+  docker version --format 'Docker server: {{.Server.Os}}/{{.Server.Arch}} {{.Server.Version}}'
+  docker compose version
+  printf '\nExisting images:\n'; docker image ls --format '{{.Repository}}:{{.Tag}} {{.ID}}' | grep '^roboyard-' || true
+  if git rev-parse --verify v0.3.0-nav >/dev/null 2>&1; then
+    printf '\nCore diff versus v0.3.0-nav:\n'
+    git diff --stat v0.3.0-nav -- workspace/src/robot_sim/simulator.py workspace/config/nav2/roboyard_nav2.yaml workspace/launch/navigation_sim.launch.py workspace/tests/test_navigation.py
+  fi
+}
+network() { docker network inspect roboyard-lab_robotnet >/dev/null 2>&1 || { echo 'Start ./scripts/lab up first' >&2; exit 1; }; }
+client() { "${W[@]}" run --rm --no-deps -T client roboyard-gateway 9001 "$1"; }
+build() {
+  preflight
+  docker compose -f compose.yaml config --quiet
+  docker compose -f compose.yaml -f compose.nav.yaml config --quiet
+  "${W[@]}" config --quiet
+  if ! docker image inspect roboyard-ros:0.1 >/dev/null 2>&1; then docker compose -f compose.yaml build ros; fi
+  if ! docker image inspect roboyard-nav:0.3 >/dev/null 2>&1; then docker compose -f compose.yaml -f compose.nav.yaml build nav; fi
+  if ! docker image inspect roboyard-dev:0.1 >/dev/null 2>&1; then docker build -f Dockerfile.dev -t roboyard-dev:0.1 .; fi
+  local arch
+  case "$(docker info --format '{{.Architecture}}')" in
+    aarch64|arm64) arch=arm64 ;;
+    x86_64|amd64) arch=amd64 ;;
+    *) echo 'Unsupported Docker server architecture' >&2; return 1 ;;
+  esac
+  for i in roboyard-ros:0.1 roboyard-nav:0.3 roboyard-dev:0.1; do
+    [[ "$(docker image inspect --format '{{.Os}}/{{.Architecture}}' "$i")" == "linux/$arch" ]] || { echo "Wrong architecture: $i (expected linux/$arch)" >&2; return 1; }
+  done
+  docker build -f Dockerfile.workshop -t roboyard-workshop:0.3.2 .
+  docker build -f Dockerfile.workshop-client -t roboyard-workshop-client:0.3.2 .
+  for i in roboyard-ros:0.1 roboyard-nav:0.3 roboyard-dev:0.1 roboyard-workshop:0.3.2 roboyard-workshop-client:0.3.2; do
+    [[ "$(docker image inspect --format '{{.Os}}/{{.Architecture}}' "$i")" == "linux/$arch" ]] || { echo "Wrong architecture: $i" >&2; return 1; }
+    docker image inspect --format '{{index .RepoTags 0}} {{.Os}}/{{.Architecture}} {{.Id}}' "$i"
+  done
+}
+case "${1:-}" in
+  audit) audit ;;
+  build) build ;;
+  graph) network; "${W[@]}" run --rm --no-deps -T gateway "$EX/ros_graph" "${2:-all}" ;;
+  endpoints) network; "${W[@]}" run --rm --no-deps -T gateway "$EX/ros_endpoints" "${2:-/cmd_vel}" ;;
+  navigate)
+    # Simulation only. Start from origin with lab reset before repeat. No parallel regression.
+    ./scripts/lab status
+    "${L[@]}" exec -T monitor /ros_entrypoint.sh ros2 action send_goal /navigate_to_pose nav2_msgs/action/NavigateToPose '{pose: {header: {frame_id: map}, pose: {position: {x: 5.0, y: 3.0, z: 0.0}, orientation: {w: 1.0}}}}'
+    ;;
+  gateway)
+    network
+    ./scripts/lab status
+    "${W[@]}" up -d --no-build gateway
+    for ((i=0;i<12;i++)); do
+      if [[ "$(client PING 2>/dev/null || true)" == PONG ]]; then echo 'GATEWAY READY'; exit 0; fi
+      sleep 1
+    done
+    "${W[@]}" logs --tail 60 gateway >&2
+    exit 1
+    ;;
+  client) shift; [[ $# -gt 0 ]] || { usage; exit 2; }; network; client "$*" ;;
+  verify)
+    network
+    ./scripts/lab status
+    # Discovery is asynchronous. Retry snapshots rather than demand a fixed endpoint total.
+    for ((i=0;i<5;i++)); do
+      if nodes=$(client NODES) && topics=$(client TOPICS) && cmd=$(client 'TOPIC /cmd_vel') && map=$(client 'TOPIC /map') &&
+        [[ "$(client PING)" == PONG ]] &&
+        grep -Fxq /robot_simulator <<< "$nodes" && grep -Fxq /bt_navigator <<< "$nodes" &&
+        grep -Fq $'/odom\tnav_msgs/msg/Odometry' <<< "$topics" &&
+        grep -Fxq 'Publisher count: 1' <<< "$cmd" && grep -Fxq 'Subscriber count: 1' <<< "$cmd" &&
+        grep -Fxq $'PUB\t/velocity_smoother\tgeometry_msgs/msg/Twist\tRELIABLE\tVOLATILE' <<< "$cmd" &&
+        grep -Fxq $'SUB\t/robot_simulator\tgeometry_msgs/msg/Twist\tRELIABLE\tVOLATILE' <<< "$cmd" &&
+        grep -Fxq 'Publisher count: 1' <<< "$map" && grep -Fxq $'PUB\t/map_server\tnav_msgs/msg/OccupancyGrid\tRELIABLE\tTRANSIENT_LOCAL' <<< "$map" &&
+        grep -Fxq $'SUB\t/local_costmap/local_costmap\tnav_msgs/msg/OccupancyGrid\tRELIABLE\tTRANSIENT_LOCAL' <<< "$map" &&
+        grep -Fxq $'SUB\t/global_costmap/global_costmap\tnav_msgs/msg/OccupancyGrid\tRELIABLE\tTRANSIENT_LOCAL' <<< "$map"; then
+        printf '%s\n%s\n' "$cmd" "$map"
+        if invalid=$(client INVALID 2>&1); then echo 'Unexpected success on invalid request' >&2; exit 1; fi
+        grep -Fq 'ERR supported:' <<< "$invalid" || { echo "Unexpected invalid-request result: $invalid" >&2; exit 1; }
+        echo 'WORKSHOP VERIFY: PASS'; exit 0
+      fi
+      sleep 1
+    done
+    echo 'WORKSHOP VERIFY: FAIL' >&2; exit 1
+    ;;
+  shell) network; "${W[@]}" run --rm --no-deps gateway bash ;;
+  down) "${W[@]}" down ;;
+  *) usage; exit 2 ;;
+esac
