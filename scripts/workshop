@@ -5,7 +5,7 @@ cd "$ROOT"
 W=(docker compose -p roboyard-workshop -f compose.workshop.yaml)
 L=(docker compose -p roboyard-lab -f compose.lab.yaml)
 EX=/opt/roboyard/install/lib/roboyard_c_explorer
-usage() { echo 'Usage: ./scripts/workshop {audit|build|graph [nodes|topics|services|all]|endpoints [/topic|all|graph]|navigate|gateway|client COMMAND|verify|shell|down}'; }
+usage() { echo 'Usage: ./scripts/workshop {audit|build|graph [nodes|topics|services|all]|endpoints [/topic|all|graph]|navigate [--plot]|gateway|client COMMAND|verify|shell|down}'; }
 need() { [[ -f "$1" ]] || { echo "Missing required file: $1" >&2; exit 1; }; }
 preflight() {
   for f in Dockerfile Dockerfile.nav Dockerfile.dev compose.yaml compose.nav.yaml compose.lab.yaml scripts/lab \
@@ -66,7 +66,22 @@ case "${1:-}" in
   endpoints) network; "${W[@]}" run --rm --no-deps -T gateway "$EX/ros_endpoints" "${2:-/cmd_vel}" ;;
   navigate)
     # Simulation only. Start from origin with lab reset before repeat. No parallel regression.
+    if [[ $# -gt 2 || ( $# -eq 2 && "${2:-}" != --plot ) ]]; then usage; exit 2; fi
     ./scripts/lab status
+    if [[ "${2:-}" == --plot ]]; then
+      need workspace/tools/navigation_plot.py
+      base=workspace/workshop/results
+      mkdir -p "$base"
+      run_dir=$(mktemp -d "$base/navigation-$(date -u +%Y%m%dT%H%M%SZ)-XXXXXX")
+      rc=0
+      "${L[@]}" exec -T monitor /ros_entrypoint.sh python3 -u /workspace/tools/navigation_plot.py \
+        --output "/workspace/${run_dir#workspace/}" || rc=$?
+      printf '\nHost output directory: %s/%s\n' "$ROOT" "$run_dir"
+      if [[ -f "$run_dir/navigation_dashboard.html" ]]; then
+        printf 'Open in browser: %s/%s/navigation_dashboard.html\n' "$ROOT" "$run_dir"
+      fi
+      exit "$rc"
+    fi
     "${L[@]}" exec -T monitor /ros_entrypoint.sh ros2 action send_goal /navigate_to_pose nav2_msgs/action/NavigateToPose '{pose: {header: {frame_id: map}, pose: {position: {x: 5.0, y: 3.0, z: 0.0}, orientation: {w: 1.0}}}}'
     ;;
   gateway)
